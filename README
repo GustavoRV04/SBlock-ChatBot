@@ -1,0 +1,99 @@
+ SBlock Chat Intelifente
+
+Plataforma integrada de inteligência para seguros, combinando IA Generativa (Google Gemini), Machine Learning e Visualização de Dados para auxiliar na tomada de decisão e atendimento técnico.
+
+------- Funcionalidades -------
+A aplicação é dividida em três módulos principais:
+
+-------- Assistente Técnico (RAG):
+
+Chatbot inteligente alimentado pelo Google Gemini 2.5 Flash.
+
+Lê e processa o documento Manual Técnico de Dados - SBlock.pdf.
+
+Responde dúvidas técnicas baseadas exclusivamente no manual da empresa.
+
+------- Simulador de Risco (Machine Learning):
+
+Modelo Random Forest treinado para prever o tipo de seguro ideal.
+
+Analisa Idade, Renda, Estado, Score e Dependentes.
+
+-------- Dashboard Executivo:
+
+Visualização de métricas de vendas (App vs Site) usando Plotly.
+
+-------- Como Configurar o Ambiente
+
+Bash
+
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# Mac/Linux
+source venv/bin/activate
+2. Instalação das Dependências
+Instale as bibliotecas necessárias (incluindo as atualizações para o Gemini):
+
+Bash
+
+pip install streamlit pandas joblib plotly pypdf scikit-learn langchain-google-genai langchain-community google-generativeai faiss-cpu python-dotenv
+3. Configuração da API Key (Segurança)
+ Nunca deixe sua chave exposta no código (app.py).
+
+Crie um arquivo chamado .env na raiz do projeto.
+
+Adicione sua chave do Google AI Studio nele:
+
+Snippet de código
+
+GOOGLE_API_KEY=sua_chave_aqui_sem_aspas
+(Nota: O código do app.py deve ser ajustado para ler deste arquivo usando os.getenv, conforme boas práticas).
+
+-------- Estrutura de Arquivos Necessária
+Para que o projeto rode sem erros, sua pasta deve estar organizada assim:
+
+Plaintext
+
+📁 projeto/
+│
+├── 📄 app.py                     # Aplicação principal (Streamlit)
+├── 📄 train_model.py             # Script para treinar a IA de risco
+├── 📄 .env                       # Arquivo com a API Key (Não compartilhe!)
+│
+├── 📄 Manual Técnico de Dados - SBlock.pdf  # (Obrigatório para o Chatbot)
+├── 📄 sblock_segurados.csv       # (Dados para treinar o modelo ML)
+├── 📄 sblock_vendas.csv          # (Dados para o Dashboard)
+├── sblock_model.pkl
+├── encoder_estado.pkl
+└── encoder_target.pkl
+
+▶️ Como Executar
+Passo 1: Treinar a Inteligência (Machine Learning)
+Antes de abrir o site, você precisa gerar o "cérebro" do simulador de risco. Execute:
+
+Bash
+
+python train_model.py
+Se aparecer "✅ Arquivos .pkl salvos!", siga para o próximo passo.
+
+Passo 2: Iniciar a Plataforma
+Agora, inicie a interface web:
+
+Bash
+
+streamlit run app.py
+O navegador abrirá automaticamente no endereço http://localhost:8501.
+
+--------- Tecnologias Utilizadas
+Front-end: Streamlit
+
+LLM (Large Language Model): Google Gemini 2.5 Flash (gemini-2.5-flash)
+
+Vector Store: FAISS (Facebook AI Similarity Search)
+
+Framework de IA: LangChain
+
+Machine Learning: Scikit-Learn (Random Forest)
+
+Embeddings: Google Generative AI Embeddings (text-embedding-004)
